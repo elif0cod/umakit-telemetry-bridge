@@ -23,18 +23,18 @@ class TelemetryBridgeNode(Node):
         # 1. Konfigürasyonu Harici Dosyadan Yükle (Hassas Bilgi İzolasyonu)
         config_path = os.path.join(os.path.dirname(__file__), 'config.json')
         config = {
-            "broker_host": "lab.umakit.org",
-            "broker_port": 443,
-            "ws_path": "/mqtt",
-            "username": "umakit_student",
-            "password": "umakit_lab_2026!",
-            "topic": "umakit/telemetry/elif-pakdemirli"
+            "broker_host": "",
+            "broker_port": 0,
+            "ws_path": "",
+            "username": "",
+            "password": "",
+            "topic": ""
         }
         if os.path.exists(config_path):
             with open(config_path, 'r') as f:
                 config.update(json.load(f))
 
-        self.mqtt_topic = "umakit/telemetry/elif-pakdemirli"
+        self.mqtt_topic = config["topic"]
 
         # 2. MQTT over WebSocket (WSS) İstemcisi Başlatma
         try:
