@@ -1,0 +1,12 @@
+# Python & ROS 2 Derleme Artıkları
+__pycache__/
+*.pyc
+install/
+build/
+log/
+
+# Hassas Veri & Kimlik Bilgileri (GİT'E KESİNLİKLE EKLENMEZ!)
+config.json
+.env
+credentials.json
+
